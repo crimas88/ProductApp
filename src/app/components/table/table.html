@@ -1,0 +1,35 @@
+<table class="table table-striped border">
+    <thead>
+        <tr>
+            <th colspan="3" class="text-center">
+                {{intestazione}}
+            </th>
+        </tr>
+        <tr>
+            <th>Titolo</th>
+            <th>Prezzo</th>
+            <!-- <th>Descrizione</th> -->
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (prodotto of prodotti; track prodotto.id) {
+            <tr>
+                <td>{{prodotto.title}}</td>
+                <td>{{prodotto.price}}</td>
+                <!-- <td>{{prodotto.description}}</td> -->
+                <td>
+                    @if(btnText){
+                        <button class="btn btn-primary" (click)="onActionClick(prodotto.id)">{{btnText}}</button>
+                    }
+                </td>
+            </tr>
+        } @empty {
+            <tr>
+                <td colspan="3" class="text-center">
+                    Non ci sono prodotti 
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

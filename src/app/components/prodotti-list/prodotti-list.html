@@ -1,0 +1,5 @@
+<app-table intestazione="Lista Completa" 
+[prodotti]="prodottiService.listaProdotti"
+ btnText="Aggiungi ai preferiti"
+ (onBtnClick)="aggiungiAiPreferiti($event)"
+ />
